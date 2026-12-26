@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111817">
+  <title>LAST LIGHT — Quarantine Command</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Last Light home"><span class="brand-mark"><i></i><i></i><i></i></span><span>LAST<span class="brand-light">LIGHT</span><small>QUARANTINE COMMAND</small></span></a>
+      <div class="operation"><span class="live-dot"></span><span>OPERATION <b>LAKEFRONT</b></span><span class="op-divider">/</span><span class="muted">CHICAGO, IL</span></div>
+      <div class="top-stats"><div class="stat"><span class="stat-icon supply-icon">✣</span><span><b id="supply-count">480</b><small>SUPPLIES</small></span></div><div class="stat"><span class="stat-icon people-icon">♙</span><span><b id="survivor-count">0</b><small>RESCUED</small></span></div><button class="icon-btn" id="sound-btn" title="Toggle sound" aria-label="Toggle sound">♫</button><button class="icon-btn" id="pause-btn" title="Pause (Space)" aria-label="Pause">Ⅱ</button></div>
+    </header>
+    <div class="mission-strip"><div class="mission-title"><span class="mission-badge">01</span><span><small>ACTIVE INCIDENT</small><b>THE LAKEFRONT BREACH</b></span></div><div class="mission-objective"><span class="objective-check">✓</span><span>Secure evacuation corridor</span><span class="obj-divider"></span><span class="objective-check hollow">○</span><span>Rescue civilians <b id="rescue-progress">0 / 3</b></span></div><div class="threat-level"><span>THREAT LEVEL</span><b id="threat-label">ELEVATED</b><div class="threat-bars"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    <main class="command-layout">
+      <aside class="left-panel panel">
+        <div class="panel-heading"><div><span class="overline">FIELD COMMAND</span><h2>Response units</h2></div><span class="unit-count">03 / 03</span></div>
+        <div class="unit-list" id="unit-list"></div>
+        <div class="panel-rule"></div>
+        <div class="panel-heading small-heading"><div><span class="overline">ORDERS</span><h2>Command</h2></div></div>
+        <div class="command-grid">
+          <button class="order-btn active" data-order="move"><span class="order-glyph">⌖</span><span>Move<small>RMB / M</small></span></button>
+          <button class="order-btn" data-order="attack"><span class="order-glyph">⊕</span><span>Engage<small>Click target / A</small></span></button>
+          <button class="order-btn" data-order="hold"><span class="order-glyph">▣</span><span>Hold position<small>H</small></span></button>
+          <button class="order-btn" data-order="rescue"><span class="order-glyph">＋</span><span>Rescue<small>R</small></span></button>
+        </div>
+        <div class="command-hint" id="command-hint"><span class="hint-cross">⌖</span><span>Choose a destination on the map.</span></div>
+        <div class="panel-rule"></div>
+        <div class="intel-card"><span class="intel-icon">◈</span><div><b>FIELD INTEL</b><p>Infected are drawn to noise. Keep squads together and protect the evacuation zone.</p></div></div>
+        <div class="left-footer"><span class="signal-bars"><i></i><i></i><i></i><i></i></span> HQ LINK <b>SECURE</b><span class="build-tag">LL / 01.04</span></div>
+      </aside>
+      <section class="map-column">
+        <div class="map-toolbar"><div class="map-label"><span class="map-live-dot"></span><span>TACTICAL OVERVIEW</span><span class="coord-tag">41°52' N / 87°37' W</span></div><div class="map-actions"><button id="zoom-out" aria-label="Zoom out">−</button><span id="zoom-label">100%</span><button id="zoom-in" aria-label="Zoom in">+</button><span class="toolbar-divider"></span><button id="grid-toggle" class="grid-toggle" title="Toggle grid">▦</button></div></div>
+        <div class="map-wrap" id="map-wrap"><canvas id="battlefield" aria-label="Tactical map. Select a squad, then issue an order."></canvas><div class="map-toast" id="map-toast" aria-live="polite"></div><div class="map-coord tl">SECTOR 7G <span>•••</span></div><div class="map-coord br"><span class="north">↑ N</span> CHICAGO RIVER DISTRICT</div><div class="map-legend"><span><i class="legend-dot friendly"></i>FRIENDLY</span><span><i class="legend-dot infected"></i>INFECTED</span><span><i class="legend-dot civilian"></i>CIVILIAN</span></div><div class="map-controls"><button id="zoom-fit" title="Reset view">⤢</button></div><div class="wave-banner" id="wave-banner"><span class="wave-pulse"></span><span>INCOMING WAVE</span><b id="wave-number">01</b></div><div class="pause-shade" id="pause-shade"><div><span>Ⅱ</span><b>PAUSED</b><small>Press SPACE to resume</small></div></div></div>
+        <div class="map-footer"><div class="map-footer-left"><span>LIVE FEED</span><i></i><span id="feed-text">Perimeter stable. Awaiting orders.</span></div><span id="clock">00:00</span></div>
+      </section>
+      <aside class="right-panel panel">
+        <div class="panel-heading"><div><span class="overline">SITUATION REPORT</span><h2>City status</h2></div><span class="refresh-mark">↻</span></div>
+        <div class="status-grid"><div class="status-cell"><span>INFECTED</span><b class="infected-num" id="infected-count">12</b><small>HOSTILES IN SECTOR</small></div><div class="status-cell"><span>EVACUATED</span><b id="evac-count">00</b><small>CIVILIANS SAFE</small></div></div>
+        <div class="panel-rule"></div>
+        <div class="evac-heading"><span class="overline">RESCUE ZONES</span><span class="zone-open"><i></i> 3 ACTIVE</span></div>
+        <div class="rescue-list" id="rescue-list"></div>
+        <div class="panel-rule"></div>
+        <div class="panel-heading small-heading"><div><span class="overline">MISSION STATUS</span><h2>Hold the line</h2></div></div>
+        <div class="survival-meter"><div class="survival-meta"><span>PERIMETER INTEGRITY</span><b id="integrity-value">100%</b></div><div class="meter-track"><i id="integrity-bar"></i></div></div>
+        <div class="survival-meter wave-meter"><div class="survival-meta"><span>NEXT WAVE</span><b id="next-wave">00:25</b></div><div class="wave-track"><i id="wave-timer-bar"></i></div></div>
+        <div class="mission-status" id="mission-status"><span class="status-pip"></span><span>Awaiting deployment orders</span></div>
+        <button class="deploy-btn" id="deploy-btn"><span>▶</span> DEPLOY FORCES <small>START OPERATION</small></button>
+        <div class="right-footnote"><span>✳</span> Every survivor counts. Leave no one behind.</div>
+      </aside>
+    </main>
+    <footer class="bottom-bar"><span>LAST LIGHT RESPONSE NETWORK</span><span>EMERGENCY SERVICES // EST. 2031</span><span class="bottom-right">OPERATION LAKEFRONT <i>●</i> CLASSIFIED</span></footer>
+  </div>
+  <div class="modal-backdrop hidden" id="result-modal"><div class="result-card"><div class="result-symbol" id="result-symbol">✦</div><span class="overline">OPERATION DEBRIEF</span><h1 id="result-title">MISSION COMPLETE</h1><p id="result-copy"></p><div class="result-stats"><div><b id="result-rescued">0</b><small>CIVILIANS RESCUED</small></div><div><b id="result-kills">0</b><small>INFECTED NEUTRALIZED</small></div><div><b id="result-time">00:00</b><small>TIME ON GROUND</small></div></div><button id="retry-btn" class="deploy-btn">⟳ &nbsp; REDEPLOY</button></div></div>
+  <script src="game.js"></script>
+</body>
+</html>
